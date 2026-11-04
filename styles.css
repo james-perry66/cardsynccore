@@ -157,6 +157,30 @@ footer .logo{color:#fff}
 footer .logo i{color:var(--ink-3)}
 .legal{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
+/* beta call-out on the home page */
+.beta-flag{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 14px;border-radius:999px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);color:#fcd34d;font-size:.88rem;font-weight:600}
+.beta-flag:hover{background:rgba(245,158,11,.24)}
+.beta-flag i{width:8px;height:8px;border-radius:50%;background:#f59e0b}
+
+button.beta-flag{font-family:inherit;line-height:inherit;cursor:pointer}
+.beta-dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.beta-dialog::backdrop{background:rgba(3,7,18,.7)}
+.beta-dialog h2{font-size:1.5rem;padding-right:28px}
+.beta-dialog label{display:block;margin:0 0 14px;font-size:.9rem;font-weight:600;color:var(--ink-2)}
+.beta-dialog small{font-weight:400;color:var(--ink-3)}
+.beta-dialog input:not(.beta-trap),.beta-dialog textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;background:var(--bg-soft);color:var(--ink);border:1px solid var(--line-2);border-radius:8px;font:inherit;font-weight:400}
+.beta-dialog input:focus,.beta-dialog textarea:focus{outline:2px solid var(--brand);outline-offset:0}
+.beta-close{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--ink-3);font-size:1.6rem;line-height:1;cursor:pointer}
+.beta-close:hover{color:var(--ink)}
+.beta-trap{position:absolute;left:-9999px;width:1px;height:1px}
+.beta-dialog fieldset{border:0;padding:0;margin:0 0 14px}
+.beta-dialog legend{padding:0;font-size:.9rem;font-weight:600;color:var(--ink-2)}
+.beta-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:6px}
+.beta-dialog .beta-opts label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400}
+.beta-dialog .beta-opts input{display:inline-block;width:auto;margin:0;accent-color:var(--brand)}
+.beta-actions{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--ink-2)}
+.beta-note{margin:12px 0 0;font-size:.8rem;color:var(--ink-3)}
+
 @media (max-width:900px){
   .g3,.g4{grid-template-columns:repeat(2,1fr)}
   footer .grid{grid-template-columns:1fr 1fr}

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -40,6 +40,7 @@
   <div class="wrap">
     <div>
       <img class="hero-logo" src="img/logo.webp" alt="CardSync Core: TCG inventory, scanning, accounting. Run your entire TCG business." width="1200" height="556">
+      <button class="beta-flag" id="betaOpen" type="button"><i></i>Coming soon: beta testers wanted</button>
       <span class="eyebrow">AI card recognition + inventory</span>
       <h1>Scan a stack. Know every card. Sell it anywhere.</h1>
       <p class="lead">CardSync Core identifies trading cards from a scan with its own AI recognition engine, prices them at market, and keeps one inventory in step with eBay, TCGplayer and Mana Pool, with your real cost and profit on every sale.</p>
@@ -170,6 +171,74 @@
 </section>
 
 </main>
+
+<dialog class="beta-dialog" id="betaDialog" aria-labelledby="betaTitle">
+  <button class="beta-close" type="button" data-close aria-label="Close">&times;</button>
+  <h2 id="betaTitle">Become a beta tester</h2>
+  <form id="betaForm" action="https://formspree.io/f/xpppbplr" method="post">
+    <p>CardSync Core is coming soon. Leave your details and we'll be in touch when beta testing opens.</p>
+    <label>Your name <input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+    <label>Email <input type="email" name="email" required maxlength="255" autocomplete="email"></label>
+    <label>Shop or business name <small>(optional)</small> <input type="text" name="shop" maxlength="100" autocomplete="organization"></label>
+    <fieldset>
+      <legend>What best describes you?</legend>
+      <div class="beta-opts">
+        <label><input type="radio" name="seller_type" value="Physical shop"> Physical shop</label>
+        <label><input type="radio" name="seller_type" value="Online seller"> Online seller</label>
+        <label><input type="radio" name="seller_type" value="Card show vendor"> Card show vendor</label>
+        <label><input type="radio" name="seller_type" value="Collector"> Collector</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>About how many cards do you have?</legend>
+      <div class="beta-opts">
+        <label><input type="radio" name="card_count" value="Under 1,000"> Under 1,000</label>
+        <label><input type="radio" name="card_count" value="1,000–10,000"> 1,000–10,000</label>
+        <label><input type="radio" name="card_count" value="10,000–100,000"> 10,000–100,000</label>
+        <label><input type="radio" name="card_count" value="Over 100,000"> Over 100,000</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Which games do you sell?</legend>
+      <div class="beta-opts">
+        <label><input type="checkbox" name="games" value="Pokémon"> Pokémon</label>
+        <label><input type="checkbox" name="games" value="Magic: The Gathering"> Magic: The Gathering</label>
+        <label><input type="checkbox" name="games" value="Lorcana"> Lorcana</label>
+        <label><input type="checkbox" name="games" value="Yu-Gi-Oh!"> Yu-Gi-Oh!</label>
+        <label><input type="checkbox" name="games" value="Sports cards"> Sports cards</label>
+        <label><input type="checkbox" name="games" value="Other"> Other</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Where do you sell?</legend>
+      <div class="beta-opts">
+        <label><input type="checkbox" name="sell_on" value="TCGplayer"> TCGplayer</label>
+        <label><input type="checkbox" name="sell_on" value="Mana Pool"> Mana Pool</label>
+        <label><input type="checkbox" name="sell_on" value="eBay"> eBay</label>
+        <label><input type="checkbox" name="sell_on" value="Card Trader"> Card Trader</label>
+        <label><input type="checkbox" name="sell_on" value="Whatnot"> Whatnot</label>
+        <label><input type="checkbox" name="sell_on" value="In store"> In store</label>
+        <label><input type="checkbox" name="sell_on" value="Card shows"> Card shows</label>
+        <label><input type="checkbox" name="sell_on" value="Other"> Other</label>
+      </div>
+    </fieldset>
+    <label>What do you use to track inventory now? <small>(optional)</small> <input type="text" name="current_system" maxlength="200" placeholder="Spreadsheet, TCGplayer Pro, nothing..."></label>
+    <label>Do you have a card scanner? If so, which one? <small>(optional)</small> <input type="text" name="scanner" maxlength="200"></label>
+    <label>Anything you'd like us to know? <small>(optional)</small> <textarea name="message" rows="3" maxlength="2000"></textarea></label>
+    <input class="beta-trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="_subject" value="CardSync Core beta tester request">
+    <div class="beta-actions">
+      <button class="btn btn-primary" id="betaSend" type="submit">Send</button>
+      <span id="betaStatus" role="status"></span>
+    </div>
+    <p class="beta-note">We'll only use this to contact you about the beta.</p>
+  </form>
+  <div id="betaThanks" hidden>
+    <p>Thanks! We'll be in touch when beta testing opens.</p>
+    <button class="btn btn-ghost" type="button" data-close>Close</button>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div class="grid">
@@ -195,5 +264,6 @@
   </div>
 </footer>
 <script src="scan-demo.js" defer></script>
+<script src="beta-form.js" defer></script>
 </body>
 </html>
